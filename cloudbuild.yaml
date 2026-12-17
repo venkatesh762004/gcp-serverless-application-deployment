@@ -1,0 +1,15 @@
+steps:
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'build'
+      - '-t'
+      - 'asia-south1-docker.pkg.dev/$PROJECT_ID/serverless-app-repo/serverless-app:v1'
+      - '.'
+
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'push'
+      - 'asia-south1-docker.pkg.dev/$PROJECT_ID/serverless-app-repo/serverless-app:v1'
+
+images:
+  - 'asia-south1-docker.pkg.dev/$PROJECT_ID/serverless-app-repo/serverless-app:v1'
